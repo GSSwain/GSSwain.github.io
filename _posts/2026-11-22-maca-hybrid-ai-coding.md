@@ -90,13 +90,7 @@ This high-level architecture keeps the experience **fast, affordable, and safe i
 
 ### 1. Solve simple tasks locally — for free
 
-**For straightforward tasks, MACA routes to a local Gemma model running through Ollama.** This is ideal for:
-
-- file inspection
-- boilerplate generation
-- small refactors
-- test scaffolding
-- routine code suggestions
+**For straightforward tasks — file inspection, boilerplate, small refactors, test scaffolding, and routine edits — MACA routes directly to a local Gemma model running through Ollama.**
 
 **Result:** no token usage, no AI billing, and no external API dependency for routine work.
 

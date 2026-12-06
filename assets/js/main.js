@@ -28,15 +28,19 @@ document.addEventListener('DOMContentLoaded', function() {
   
   links.forEach(link => {
     link.addEventListener('click', function(e) {
-      e.preventDefault();
-      
       const targetId = this.getAttribute('href');
+      if (!targetId || targetId === '#') return;
+
       const targetSection = document.querySelector(targetId);
       
       if (targetSection) {
+        e.preventDefault();
         targetSection.scrollIntoView({
           behavior: 'smooth'
         });
+        if (targetSection.hasAttribute('tabindex')) {
+          targetSection.focus({ preventScroll: true });
+        }
       }
     });
   });
@@ -102,33 +106,3 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 });
-
-// Search functionality (if implemented)
-function initSearch() {
-  const searchInput = document.querySelector('#search-input');
-  const searchResults = document.querySelector('#search-results');
-  
-  if (searchInput && searchResults) {
-    searchInput.addEventListener('input', function() {
-      const query = this.value.toLowerCase();
-      
-      if (query.length > 2) {
-        // Implement search logic here
-        // This would typically integrate with Jekyll search plugins
-        performSearch(query);
-      } else {
-        searchResults.innerHTML = '';
-        searchResults.style.display = 'none';
-      }
-    });
-  }
-}
-
-function performSearch(query) {
-  // Placeholder for search implementation
-  // In a real implementation, this would search through posts and pages
-  console.log('Searching for:', query);
-}
-
-// Initialize search on page load
-document.addEventListener('DOMContentLoaded', initSearch);

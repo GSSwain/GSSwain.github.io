@@ -2,13 +2,15 @@
 layout: post
 title: "Trace ID Generation: A Performance Analysis of UUID vs. OpenTelemetry"
 date: 2025-11-15
+tags: [java, jvm, opentelemetry, performance, benchmarking]
+excerpt: "Benchmarking UUID.randomUUID() against OpenTelemetry's RandomIdGenerator across JDK 17, 21, and 25 — showing why lock-free trace ID generation scales up to 530x faster under concurrency."
 ---
 
 <p>
 In high-volume systems, user experience depends on fast API responses. A slow component in your application can degrade user experience and increase infrastructure costs. This analysis, based on benchmarks from <a href="/2025/10/26/understanding-jmh-java-microbenchmark-harness-made-simple.html">my previous post</a>, shows how the choice of a trace ID generator impacts application latency, user experience, and operational costs.
 </p>
 
-<h2>The Contenders: `UUID` vs. OpenTelemetry's `IdGenerator`</h2>
+<h2>The Contenders: <code>UUID</code> vs. OpenTelemetry's <code>IdGenerator</code></h2>
 
 <p>
 Our benchmarks compared two popular methods for generating trace IDs:

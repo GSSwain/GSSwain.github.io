@@ -2,9 +2,9 @@
 layout: post
 title: "Java Serialization Performance Showdown"
 date: 2025-12-07
+tags: [java, jvm, serialization, protobuf, avro, performance]
+excerpt: "Comparing Jackson JSON, Protocol Buffers, and Apache Avro (Binary and JSON) using JMH benchmarks across JDK 17, 21, and 25 for speed and payload size."
 ---
-
-### Java Serialization Performance Showdown
 
 In the world of modern software engineering, data is constantly in motion. It’s sent over networks between microservices, stored in caches, and persisted in databases. The process of converting in-memory objects into a format suitable for transmission or storage is called **serialization**, and its counterpart, **deserialization**, is the process of converting it back.
 
@@ -25,7 +25,7 @@ We pitted four major players against each other, using the Java Microbenchmark H
 
 To ensure our benchmarks reflect real-world scenarios, we used a moderately complex `SocialMediaPost` object. This object was designed to include a mix of data types and structures that are common in modern applications, such as:
 
--   **Primitive types:** Strings, longs
+-   **Basic fields:** Strings, longs
 -   **A list of strings:** `likes`
 -   **A list of nested objects:** `comments` and `mediaAttachments`
 
