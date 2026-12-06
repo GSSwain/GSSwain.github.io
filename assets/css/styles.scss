@@ -659,6 +659,29 @@ section {
     margin-bottom: 0.5rem;
     color: var(--text-primary);
   }
+
+  .case-study-quote {
+    margin: 0.6rem 0 0.75rem 1.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--bg-secondary);
+    border-left: 3px solid var(--primary-color);
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    color: var(--text-primary);
+
+    p {
+      margin-bottom: 0.35rem;
+      font-style: italic;
+    }
+
+    .case-study-quote-note {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 768px) {
+      margin-left: 0;
+    }
+  }
 }
 
 // Post specific styles
@@ -1041,15 +1064,54 @@ section.about {
             border-radius: 2px;
             transition: all 0.2s ease;
         }
+
+        &--expired {
+            img {
+                opacity: 0.6;
+                filter: grayscale(70%);
+            }
+
+            &:hover img {
+                opacity: 0.85;
+            }
+        }
+
+        .badge-status {
+            position: absolute;
+            z-index: 1;
+            left: 50%;
+            bottom: 4px;
+            transform: translateX(-50%);
+            background: #334155;
+            color: #ffffff;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            line-height: 1;
+            padding: 0.2rem 0.45rem;
+            border-radius: 999px;
+            box-shadow: var(--shadow-sm);
+            pointer-events: none;
+            white-space: nowrap;
+        }
     }
 
   @media (max-width: 768px) {
     grid-template-columns: repeat(3, 1fr);
     gap: 0.5rem;
 
-    .badge img {
-        width: 50px;
-        height: 50px;
+    .badge {
+        img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .badge-status {
+            font-size: 0.5rem;
+            padding: 0.12rem 0.28rem;
+            bottom: 2px;
+        }
     }
   }
 }

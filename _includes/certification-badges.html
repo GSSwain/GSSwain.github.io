@@ -1,8 +1,9 @@
 <div class="certification-badges" role="list" aria-label="Professional certifications">
   {% for badge in site.data.certification.badges %}
-    <div class="badge" role="listitem">
+    <div class="badge{% if badge.expired %} badge--expired{% endif %}" role="listitem">
       <a href="{{ badge.url }}" target="_blank" rel="noopener">
-        <img src="{{ badge.image }}" alt="{{ badge.name }} (Issued {{ badge.issued }})" loading="lazy" width="110" height="110" />
+        <img src="{{ badge.image }}" alt="{{ badge.name }} (Issued {{ badge.issued }}{% if badge.expired %}, Expired{% endif %})" loading="lazy" width="110" height="110" />
+        {% if badge.expired %}<span class="badge-status" aria-hidden="true">Expired</span>{% endif %}
       </a>
     </div>
   {% endfor %}

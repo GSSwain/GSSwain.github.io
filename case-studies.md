@@ -48,9 +48,9 @@ Selecting the right technology stack for your specific constraints — not just 
             <h4 class="case-study-solution-header">My Solution</h4>
         </header>
         <ul class="case-study-solution-list" role="list">
-            <li><strong>Cross-Platform Architecture &amp; Strangler Fig Migration:</strong> As Initiative and Platform Tech Lead across 8–10 enterprise platforms, authored Level-1 cross-platform and Level-2 detailed designs to migrate entitlements product by product from legacy relational/Siebel stores to the strategic DSE Graph platform on GCP (Spring Boot, GKE, Apigee X, Pub/Sub, Cloud Spanner, BigQuery, Dataflow).</li>
-            <li><strong>Dark Launch &amp; Automated Reconciliation:</strong> Executed every migration — across Business Banking, Home Loans, Offsets, white-label Transaction &amp; Savings, Term Deposits (~5 months), and Wealth (~4 months) — using dark launches with zero downtime and fully automated reconciliation against legacy sources.</li>
-            <li><strong>Next-Generation Scale &amp; Performance:</strong> Planned DSE Graph capacity growth from 6 to 18 nodes over five years, introduced use-case APIs with Protobuf alongside JSON for Open Payments Platform, and load-tested a next-gen POC with synthetic data for 40M customers at <strong>5,000 TPS</strong> (vs ~600 avg / ~1,000 peak today) using Redis caching to meet a <strong>100 ms p99 SLA</strong>.</li>
+            <li><strong>Cross-Platform Architecture &amp; Strangler Fig Migration:</strong> As Initiative and Platform Tech Lead across 8–10 enterprise platforms, authored Level-1 cross-platform and Level-2 detailed designs to migrate entitlements product by product from legacy relational/Siebel stores to the strategic DSE Graph platform on GCP (Apigee X, Spring Boot, GKE, Cloud Spanner, Pub/Sub, Dataflow, BigQuery) alongside AWS RDS.</li>
+            <li><strong>Dark Launch &amp; Automated Reconciliation:</strong> Executed every migration — across Business Banking (&gt;1 year); Home Loans, Offsets &amp; white-label Transaction &amp; Savings (~1 year); Term Deposits (~6 months); and Wealth (~4 months) — using dark launches with zero downtime and fully automated reconciliation against legacy sources.</li>
+            <li><strong>Next-Generation Scale &amp; Performance:</strong> Planned DSE Graph capacity growth from 6 to 18 nodes over five years, introduced use-case APIs with Protobuf alongside JSON for Open Payments Platform, and load-tested a next-gen POC with synthetic data for 40M customers at <strong>5,000 TPS</strong> (vs ~600 avg / ~1,000 peak today) using Memorystore for Redis caching to meet a <strong>100 ms p99 SLA</strong>.</li>
             <li><strong>AI-Assisted Delivery &amp; Team Growth:</strong> Championed GitHub Copilot and Claude Code (extended with MCP servers and custom design Skills) on the Term Deposits and Wealth migrations, while helping grow the team from 6 to 20+ engineers and mentoring engineers into area leads.</li>
         </ul>
     </section>
@@ -89,7 +89,7 @@ Selecting the right technology stack for your specific constraints — not just 
             <h4 class="case-study-challenge-header">The Challenge</h4>
         </header>
         <p class="case-study-details">
-        Aegon Life Insurance (now Bandhan Life Insurance) needed to build a headless, cloud-native, multi-tenant life insurance administration system on AWS from concept to production in a startup environment – fast iteration with enterprise reliability. The platform needed multi-tenant B2B APIs for major e-commerce partners alongside direct-to-consumer digital portals while maintaining strict compliance standards.
+        Aegon Life Insurance (now Bandhan Life Insurance) needed to build a headless, cloud-native, multi-tenant life insurance administration system on AWS from concept to production in a startup environment — fast iteration with enterprise reliability. The platform needed multi-tenant B2B APIs for major e-commerce partners alongside direct-to-consumer digital portals while maintaining strict compliance standards.
         </p>
     </section>
     <section class="case-study-solution">
@@ -97,7 +97,7 @@ Selecting the right technology stack for your specific constraints — not just 
             <h4 class="case-study-solution-header">My Solution</h4>
         </header>
         <ul class="case-study-solution-list" role="list">
-            <li><strong>End-to-End Cloud-Native Architecture:</strong> As founding Principal Engineer partnering with the CTO and VP Engineering, owned architecture, coding, DevOps, and production across the full policy lifecycle on AWS (Spring Boot, Lambda, EKS, API Gateway, Camunda, Step Functions, SQS/SNS, RDS, DynamoDB, Neptune, ElastiCache, Micro frontends &amp; self-serve PWA backed by a BFF layer).</li>
+            <li><strong>End-to-End Cloud-Native Architecture:</strong> As founding Principal Engineer partnering with the CTO and VP Engineering, owned architecture, coding, DevOps, and production across the full policy lifecycle on AWS (API Gateway, Spring Boot, EKS, Lambda, Micro frontends &amp; self-serve PWA backed by a BFF layer, RDS, DynamoDB, Neptune, ElastiCache, SQS/SNS, Camunda, Step Functions).</li>
             <li><strong>Reusable Microservice Foundations:</strong> Built shared foundations for logging, tracing, distributed caching, messaging, Lambda/BPMN orchestration, PDF document generation, document management, and notifications.</li>
             <li><strong>Multi-Tenant API-First Platform:</strong> Designed multi-tenant B2B APIs enabling straight-through Group policy issuance and rapid onboarding of major e-commerce partners, plus a conversational-AI POC (Amazon Lex, BERT, AWS Neptune, GraphQL).</li>
             <li><strong>Governance &amp; Scaling Engineering:</strong> Ran architecture review forums and cross-squad standards while helping scale engineering from 10 to 40 across Aegon Life, Saksoft, and Thoughtworks.</li>
@@ -109,8 +109,14 @@ Selecting the right technology stack for your specific constraints — not just 
         </header>
         <ul class="case-study-results-list" role="list">
             <li><span aria-hidden="true">🚀</span> <strong>Launched first Group insurance e-commerce partnership in 6 weeks</strong> (<a target="_blank" rel="noopener" href="https://insuremo.com/en/case-studies/case-study-aegon">insureMO case study</a>) and onboarded 5 B2B partners</li>
+            <li><span aria-hidden="true">💰</span> <strong>Significant revenue stream &amp; asset growth</strong> — 72% jump in net income (~US$123.9M / ~A$165.3M) and 20% growth in total assets (~US$436.3M / ~A$581.7M), earning Aegon Life a place on the 2022 <em>Fortune Next 500</em> list:
+                <blockquote class="case-study-quote" cite="https://www.fortuneindia.com/investing/the-highs-and-lows-in-aegon-lifes-reinvention/107600">
+                    <p>&ldquo;The company reported a 20% jump in its total assets at ₹3,308.75 crore [~US$436.3M / ~A$581.7M] in FY21 compared to ₹2,748.77 crore [~US$362.4M / ~A$483.3M] in FY20, making it to the 2022 list of Fortune Next 500. Net income stood at ₹940 crore [~US$123.9M / ~A$165.3M], a jump of 72% in FY21 from FY20.&rdquo;</p>
+                    <footer class="case-study-quote-note">Source: <a target="_blank" rel="noopener" href="https://www.fortuneindia.com/investing/the-highs-and-lows-in-aegon-lifes-reinvention/107600">Fortune India — &ldquo;The highs and lows in Aegon Life's reinvention&rdquo; (30 March 2022)</a>. USD/AUD equivalents calculated using 30 March 2022 exchange rates (~₹75.84/USD, ~₹56.88/AUD).</footer>
+                </blockquote>
+            </li>
             <li><span aria-hidden="true">🚀</span> <strong>Enabled Pure Digital 2.0 strategy</strong>, shutting down physical touch points across India (<a target="_blank" rel="noopener" href="https://www.bandhanlife.com/media-center/aegon-life-drives-pure-digital-20-strategy-satishwar-balakrishnan-mdceos-interview-pti">read Pure Digital 2.0 interview</a>)</li>
-            <li><span aria-hidden="true">⚡</span> <strong>Faster time-to-market</strong> for new insurance products — first insurer in India to launch Covid-19 coverage during the pandemic (<a target="_blank" rel="noopener" href="https://www.thestatesman.com/business/aegon-life-insurance-flipkart-tie-launch-life-insurance-covid-19-cover-1502893124.html">Covid-19 coverage news article</a>)</li>
+            <li><span aria-hidden="true">⚡</span> <strong>Faster time-to-market</strong> for new insurance products — first insurer in India to launch Covid-19 coverage during the pandemic, delivered via B2B integration on Flipkart (<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=L9Fi1nTGhK8">watch Covid-19 cover launch video partnering with Flipkart</a>)</li>
             <li><span aria-hidden="true">👥</span> <strong>Scaled engineering from 10 to 40</strong> with reusable platform building blocks adopted across squads</li>
             <li><span aria-hidden="true">🏆</span> <strong>Red Carpet Award</strong> and <strong>Star of the Quarter</strong> recognition (<a target="_blank" rel="noopener" href="https://www.linkedin.com/feed/update/urn:li:activity:6728556210372640768/">CTO recognition post</a>)</li>
         </ul>
@@ -169,7 +175,7 @@ Selecting the right technology stack for your specific constraints — not just 
     <header>
             <h4 class="case-study-insights-header">Key Insight</h4>
     </header>
-        <p> Performance isn't just about code – it's about customer experience. Every millisecond saved translates directly to business value.
+        <p> Performance isn't just about code — it's about customer experience. Every millisecond saved translates directly to business value.
         </p>
     </section>
 </section>
@@ -198,7 +204,7 @@ Selecting the right technology stack for your specific constraints — not just 
         </header>
         <ul class="case-study-solution-list" role="list">
             <li><strong>Tiered Local + Cloud Routing:</strong> Built a complexity router that keeps simple tasks free and on-device via local <strong>Gemma (Ollama)</strong>, escalates medium tasks to <strong>Google Gemini</strong>, and reserves <strong>Anthropic Claude</strong> for complex multi-file reasoning (with automatic fallbacks).</li>
-            <li><strong>Spec-Driven Multi-Agent Pipeline:</strong> Coordinated specialized agents for task classification, greenfield stack clarification, implementation planning, and human-in-the-loop technical specifications before coding begins.</li>
+            <li><strong>Spec-Driven Multi-Agent Pipeline:</strong> Coordinated specialised agents for task classification, greenfield stack clarification, implementation planning, and human-in-the-loop technical specifications before coding begins.</li>
             <li><strong>Isolated Staging &amp; Verification Loops:</strong> Implemented incremental disk staging with automated code-completion verification and line-diff review loops, promoting files to the workspace only after review approval.</li>
         </ul>
     </section>
@@ -216,7 +222,7 @@ Selecting the right technology stack for your specific constraints — not just 
     <header>
             <h4 class="case-study-insights-header">Key Insight</h4>
     </header>
-        <p> The best AI-assisted coding workflow isn't using the biggest model for everything – it's routing each task to the right model tier with spec-driven guardrails around it.
+        <p> The best AI-assisted coding workflow isn't using the biggest model for everything — it's routing each task to the right model tier with spec-driven guardrails around it.
         </p>
     </section>
 </section>
@@ -224,7 +230,7 @@ Selecting the right technology stack for your specific constraints — not just 
 
 ## Let's Talk
 
-These case studies span `$10M+` in annual cost savings, zero-downtime banking migrations, greenfield cloud platforms, and open-source multi-agent tooling. I'm always happy to exchange notes with fellow engineers, architects, and technical leaders.
+These case studies span **$10M+** in annual cost savings, zero-downtime banking migrations, greenfield cloud platforms, and open-source multi-agent tooling. I'm always happy to exchange notes with fellow engineers, architects, and technical leaders.
 
 ### Topics I love discussing
 - **Large-scale legacy migrations** with zero downtime and automated reconciliation

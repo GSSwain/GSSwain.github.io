@@ -1,7 +1,7 @@
 ---
 layout: post
 title: SpringBoot + DigitalOcean Droplets
-tag:
+tags:
 - spring-boot
 - digitalocean
 - droplet
@@ -11,8 +11,8 @@ tag:
 
 <figure><img alt="" src="https://cdn-images-1.medium.com/max/1024/1*YLJ_Go4vlfU9qDwPpOld3Q.png" /></figure>
 <p>In this post, we’ll learn how to build and deploy a simple HelloWorld <strong><em>SpringBoot</em></strong> web app on
-    a <strong><em>DigitalOcean Droplets</em></strong> (Virtual Machine). We’ll start by creating a SpringBoot web app,
-    package that into a fat JAR (You can skip this step, if are familiar with SpringBoot). After this, we’ll create a
+    a <strong><em>DigitalOcean Droplet</em></strong> (Virtual Machine). We’ll start by creating a SpringBoot web app,
+    package that into a fat JAR (You can skip this step, if you are familiar with SpringBoot). After this, we’ll create a
     <strong><em>systemd</em></strong> service file for running the web app. Then we create a Droplet, connect to that
     using SSH, configure the Droplet to run SpringBoot App, upload the artifacts and run and test our SpringBoot web
     app. Finally we clean up the resources.
@@ -43,7 +43,7 @@ tag:
 <h3 id="section_1"><strong>Building a HelloWorld SpringBoot Web App</strong></h3>
 <p>Go to <a href="https://start.spring.io">Spring Initializr</a>, add the <strong><em>Spring Web</em></strong>
     dependency and click on GENERATE. As of today, the defaults on Spring Initializr are Project type (Maven),
-    SpringBoot version (2.3.1), packaging(JAR), Java version (8). ( Also Change the group and artifact name if you would
+    SpringBoot version (2.3.1), packaging (JAR), Java version (8). (Also change the group and artifact name if you would
     like to. I have used <strong><em>com.bela</em></strong> as my group name here)</p>
 <figure><img alt="" src="https://cdn-images-1.medium.com/max/1024/1*os2sGLaW899yq3OSVotNxA.png" /></figure>
 <p>We’ll add a <strong><em>/hello</em></strong> endpoint which returns the string “<strong><em>Hi, Bela!</em></strong>”.
@@ -72,9 +72,9 @@ tag:
 <h4 id="section_3_1">Create a key pair</h4>
 <p>Before we create a Droplet, let’s create a key pair to safely access the Droplet. I’ll be using
     <strong><em>ssh-keygen </em></strong>to generate the key pair and store them in a folder named key. (If you are on
-    windows, you can follow the link in the resouces section below.)
+    Windows, you can follow the link in the resources section below.)
 </p>
-<pre>ssh-keygen -t rsa -b 4096 -C “<a href="mailto:your-email@domain.rootdomain">your-email@</a>somedomain.com” -f ./key/id_rsa</pre>
+<pre>ssh-keygen -t rsa -b 4096 -C "your-email@somedomain.com" -f ./key/id_rsa</pre>
 <p>At this point, your folder should look like this</p>
 <figure><img alt="" src="https://cdn-images-1.medium.com/max/692/1*gLTzCSlY-n-OCF3DPm88CA.png" /></figure>
 <h4 id="section_3_2">Create a project</h4>
@@ -114,7 +114,7 @@ tag:
 <p>The output of the java -version should look something like this.</p>
 <figure><img alt="" src="https://cdn-images-1.medium.com/max/988/1*V1Ee-RxbYVOizj1a_cXKZw.png" /></figure>
 <h4 id="section_5_2">Copy Artifacts into the Droplet</h4>
-<p>We’ll copy the JAR into <strong><em>/aritifact</em></strong> directory and copy the <strong><em>systemd</em></strong>
+<p>We’ll copy the JAR into <strong><em>/artifact</em></strong> directory and copy the <strong><em>systemd</em></strong>
     service file to <strong><em>/etc/systemd/system</em></strong> directory</p>
 <p>Create a directory named <strong><em>artifact </em></strong>in the root directory of the Droplet</p>
 <pre>mkdir /artifact</pre>
@@ -122,10 +122,10 @@ tag:
         system</strong> and run the following command (Remember to replace the IP placeholder in bold with the public IP
     of your Droplet)</p>
 <pre>scp -i key/id_rsa demo/target/demo-0.0.1-SNAPSHOT.jar root@<strong>&lt;IP Address of the Droplet&gt;</strong>:/artifact</pre>
-<pre>scp -i key/id_rsa hello-world-spring-boot.service <a href="mailto:root@157.245.100.221">root@</a><strong>&lt;IP Address of the Droplet&gt;</strong>:/etc/systemd/system</pre>
+<pre>scp -i key/id_rsa hello-world-spring-boot.service root@<strong>&lt;IP Address of the Droplet&gt;</strong>:/etc/systemd/system</pre>
 <p>e.g. if I replace the IP placeholder with <strong><em>157.245.100.221</em></strong> the command would look like</p>
 <pre>scp -i key/id_rsa demo/target/demo-0.0.1-SNAPSHOT.jar root@<strong>157.245.100.221</strong>:/artifact</pre>
-<pre>scp -i key/id_rsa hello-world-spring-boot.service <a href="mailto:root@157.245.100.221">root@</a><strong><em>157.245.100.221</em></strong>:/etc/systemd/system</pre>
+<pre>scp -i key/id_rsa hello-world-spring-boot.service root@<strong><em>157.245.100.221</em></strong>:/etc/systemd/system</pre>
 <h3 id="section_6">Run and Test the SpringBoot Web App</h3>
 <h4 id="section_6_1">Run the SpringBoot Web App</h4>
 <p>Start the service (This needs to be run from the terminal we used to ssh into the Droplet)</p>
@@ -143,7 +143,7 @@ tag:
 <figure><img alt="" src="https://cdn-images-1.medium.com/max/952/1*E9GE03T6k9kCdc0VCA23LQ.png" /></figure>
 <p>Phew! now our spring boot service runs on the Droplet. Thanks for being patient and reading till this point. I hope
     this was helpful. Do not forget to read the clean up section to remove the resources we created (Otherwise you’ll be
-    chraged for those resources).</p>
+    charged for those resources).</p>
 <h3 id="section_7"><strong>Clean up</strong></h3>
 <p>If you wanted to run this just for trying out DigitalOcean, do not forget to clean up the resources we created.
     Delete the Droplet, Delete the project.</p>
@@ -163,5 +163,4 @@ tag:
     <li><a
             href="https://github.com/GSSwain/spring-boot-on-digital-ocean-droplet">https://github.com/GSSwain/spring-boot-on-digital-ocean-droplet</a>
     </li>
-</ul><img src="https://medium.com/_/stat?event=post.clientViewed&referrerSource=full_rss&postId=410b8bbc6fe6" width="1"
-    height="1" alt="">
+</ul>

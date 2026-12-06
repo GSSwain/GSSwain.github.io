@@ -19,7 +19,7 @@ I'm always interested in discussing **complex technical challenges, digital tran
   
   <div class="contact-method">
     <h3><span aria-hidden="true">💼</span> LinkedIn</h3>
-    <p><a href="https://linkedin.com/in/{{ site.linkedin_username }}">linkedin.com/in/{{ site.linkedin_username }}</a></p>
+    <p><a href="https://linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener">linkedin.com/in/{{ site.linkedin_username }}</a></p>
     <p>Best for: Professional networking, quick conversations, industry connections</p>
   </div>
 </div>

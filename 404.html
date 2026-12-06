@@ -72,7 +72,7 @@ permalink: /404.html
       <!-- Tech humor -->
       <div class="error-humor">
         <div class="humor-section">
-          <h4>🤖 Developer Humor</h4>
+          <h4>🤖 Developer Humour</h4>
           <div class="code-block">
             <pre><code>if (page.exists()) {
   display(page);
@@ -101,7 +101,7 @@ permalink: /404.html
         <h4>💡 Did you know?</h4>
         <div class="fact-carousel">
           <div class="fact active">
-            <p>The first 404 error was created at CERN in 1992. The room where Tim Berners-Lee worked was actually room 404!</p>
+            <p>HTTP status code 404 was defined in the early HTTP specifications in 1992 — the 4xx range denotes client errors, with 404 specifically meaning "Not Found".</p>
           </div>
           <div class="fact">
             <p>I've successfully migrated millions of customer entitlements with <strong>zero downtime</strong> - but this page still got lost! 😅</p>
@@ -110,14 +110,14 @@ permalink: /404.html
             <p>As a Top 7% Stack Overflow contributor, I help solve problems daily - except for finding this page apparently!</p>
           </div>
           <div class="fact">
-            <p>I specialize in cloud architecture and microservices, but this page seems to be running on a different cloud! ☁️</p>
+            <p>I specialise in cloud architecture and microservices, but this page seems to be running on a different cloud! ☁️</p>
           </div>
         </div>
         <div class="fact-dots">
-          <span class="dot active" onclick="showFact(0)"></span>
-          <span class="dot" onclick="showFact(1)"></span>
-          <span class="dot" onclick="showFact(2)"></span>
-          <span class="dot" onclick="showFact(3)"></span>
+          <button type="button" class="dot active" onclick="showFact(0)" aria-label="Show fun fact 1"></button>
+          <button type="button" class="dot" onclick="showFact(1)" aria-label="Show fun fact 2"></button>
+          <button type="button" class="dot" onclick="showFact(2)" aria-label="Show fun fact 3"></button>
+          <button type="button" class="dot" onclick="showFact(3)" aria-label="Show fun fact 4"></button>
         </div>
       </div>
     </div>
@@ -380,6 +380,8 @@ permalink: /404.html
 .dot {
   width: 10px;
   height: 10px;
+  border: 0;
+  padding: 0;
   border-radius: 50%;
   background: var(--border-color);
   cursor: pointer;
@@ -459,11 +461,12 @@ console.log('%c💼 LinkedIn: https://linkedin.com/in/gsswain', 'color: #0077b5;
 console.log('%c📚 Stack Overflow: Top 7% contributor!', 'color: #f48024;');
 
 // Easter egg: Konami code
-let konamiCode = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
+let konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 let konamiIndex = 0;
 
 document.addEventListener('keydown', (e) => {
-  if (e.keyCode === konamiCode[konamiIndex]) {
+  const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (key === konamiCode[konamiIndex]) {
     konamiIndex++;
     if (konamiIndex === konamiCode.length) {
       // Easter egg activated!
