@@ -1,12 +1,14 @@
 source "https://rubygems.org"
 
 # Jekyll version
-gem "jekyll"
+gem "jekyll", "~> 4.3"
 
 gem "kramdown", "2.4.0"
 
-# Default theme for new Jekyll sites
-gem "minima"
+# Required for `jekyll serve` and Jekyll on Ruby 3.4+
+gem "webrick"
+gem "base64"
+gem "csv"
 
 gem "html-proofer"
 
@@ -17,7 +19,6 @@ group :jekyll_plugins do
   gem "jekyll-seo-tag"
   gem "jekyll-paginate"
   gem "jekyll-gist"
-  gem "github-pages"
 end
 
 # Windows and JRuby does not include zoneinfo files

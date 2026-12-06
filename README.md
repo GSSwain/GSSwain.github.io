@@ -19,21 +19,27 @@ A professional portfolio website built with Jekyll, showcasing experience as a L
 ├── _config.yml              # Jekyll configuration
 ├── Gemfile                  # Ruby dependencies
 ├── index.html               # Homepage
-├── about.md                 # About page
-├── case-studies.md          # Case studies index
-├── blog.html                # Blog index
+├── about.html               # About page
+├── case-studies.md          # Case studies page
+├── blog/
+│   └── index.html           # Blog index
 ├── contact.md               # Contact page
+├── _data/
+│   └── certification.yml    # Certification badges data
+├── _includes/
+│   └── certification-badges.html
 ├── _layouts/                # Page layouts
 │   ├── default.html         # Base layout
 │   ├── page.html            # Page layout
 │   ├── post.html            # Blog post layout
+│   └── empty.html           # Minimal layout
 ├── _posts/                  # Blog posts
-│   ├── 2025-01-15-microservices-architecture-patterns.md
-│   ├── 2025-01-08-cloud-migration-zero-downtime.md
+│   ├── 2026-11-22-maca-hybrid-ai-coding.md
+│   ├── 2025-12-07-java-serialization-performance-showdown.md
 │   └── ...
 ├── assets/
 │   ├── css/
-│   │   └── styles.scss        # Main stylesheet
+│   │   └── styles.scss      # Main stylesheet
 │   └── js/
 │       └── main.js          # JavaScript functionality
 └── README.md
@@ -43,8 +49,9 @@ A professional portfolio website built with Jekyll, showcasing experience as a L
 
 ### Prerequisites
 
-- Ruby 2.7 or higher
-- Jekyll 4.3+
+- Ruby 3.4 or higher (tested on Ruby 3.4 and Ruby 4.0)
+- Bundler
+- Jekyll 4.3+ (installed via `bundle install`)
 - Git
 
 ### Local Development
@@ -123,7 +130,7 @@ Your post content here...
 1. **Personal Information**: Update `_config.yml` with your details
 2. **Social Links**: Update social media usernames in `_config.yml`
 3. **Navigation**: Modify navigation items in `_config.yml`
-4. **Colors & Styling**: Update CSS variables in `assets/css/main.scss`
+4. **Colors & Styling**: Update CSS variables in `assets/css/styles.scss`
 5. **Images**: Add your profile image to `assets/images/`
 
 ### Modifying Navigation
