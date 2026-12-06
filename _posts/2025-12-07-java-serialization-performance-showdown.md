@@ -80,7 +80,7 @@ By using an object with this level of complexity, we can be more confident that 
 
 ### The Results: A Deep Dive
 
-You can explore the full, interactive results yourself on [jmh.morethan.io](https://jmh.morethan.io/?gist=c724d78f175ebf8daa62761a138ff9ff). The raw data for the JMH report is also available in the [Gist](https://gist.github.com/GSSwain/c724d78f175ebf8daa62761a138ff9ff). But here’s the breakdown of what we found.
+You can explore the full, interactive results in the [JMH Report Visualizer](https://gsswain.com/jmh-report-visualizer/?gistId=c724d78f175ebf8daa62761a138ff9ff) — a tool I built to slice the same JMH dataset across multiple dimensions so you can pick and choose the exact criteria you want to compare. The results are also viewable on [jmh.morethan.io](https://jmh.morethan.io/?gist=c724d78f175ebf8daa62761a138ff9ff), and the raw JMH JSON is available in this [Gist](https://gist.github.com/GSSwain/c724d78f175ebf8daa62761a138ff9ff). Here’s a breakdown of what we found.
 
 #### Serialization: The Need for Speed
 
