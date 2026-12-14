@@ -74,3 +74,31 @@ layout: default
     </footer>
   </article>
 </div>
+
+{% if page.mermaid %}
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'neutral',
+    securityLevel: 'loose',
+    sequence: {
+      diagramMarginX: 16,
+      diagramMarginY: 16,
+      actorMargin: 36,
+      messageMargin: 28,
+      useMaxWidth: true
+    }
+  });
+  document.querySelectorAll('div.language-mermaid, pre > code.language-mermaid').forEach((el) => {
+    const container = el.tagName === 'CODE' ? el.parentElement : el;
+    const codeEl = el.tagName === 'CODE' ? el : el.querySelector('code');
+    if (!codeEl || !container) return;
+    const wrapper = document.createElement('div');
+    wrapper.className = 'mermaid';
+    wrapper.textContent = codeEl.textContent.trim();
+    container.replaceWith(wrapper);
+  });
+  await mermaid.run({ querySelector: '.mermaid' });
+</script>
+{% endif %}

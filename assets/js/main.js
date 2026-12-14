@@ -63,33 +63,6 @@ function animateOnScroll() {
 window.addEventListener('scroll', animateOnScroll);
 window.addEventListener('load', animateOnScroll);
 
-// Copy to clipboard functionality for code blocks
-document.addEventListener('DOMContentLoaded', function() {
-  const codeBlocks = document.querySelectorAll('pre code');
-  
-  codeBlocks.forEach(function(codeBlock) {
-    const button = document.createElement('button');
-    button.className = 'copy-button';
-    button.textContent = 'Copy';
-    
-    button.addEventListener('click', function() {
-      const code = codeBlock.textContent;
-      navigator.clipboard.writeText(code).then(function() {
-        button.textContent = 'Copied!';
-        button.classList.add('copied');
-        
-        setTimeout(function() {
-          button.textContent = 'Copy';
-          button.classList.remove('copied');
-        }, 2000);
-      });
-    });
-    
-    const pre = codeBlock.parentNode;
-    pre.appendChild(button);
-  });
-});
-
 // Reading progress bar
 document.addEventListener('DOMContentLoaded', function() {
   if (document.body.classList.contains('post') || document.querySelector('article.post')) {

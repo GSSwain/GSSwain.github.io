@@ -55,7 +55,7 @@ This is the model I use every day. **It is not about choosing one side of the sp
 
 ## What MACA is
 
-**Multi-Agent Coding Assistant (MACA)** is the local-first, hybrid CLI assistant I am building to combine local and cloud models into one practical workflow.
+**Multi-Agent Coding Assistant (MACA)** is the local-first, hybrid CLI assistant I am building — originally introduced in [this LinkedIn post](https://lnkd.in/p/gNvEuNid) — to combine local and cloud models into one practical workflow.
 
 ### A team of specialized agents, not just a prompt box
 
