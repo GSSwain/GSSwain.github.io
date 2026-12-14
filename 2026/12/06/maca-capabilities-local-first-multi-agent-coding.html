@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Solving a Complex Multi-File Build 100% Locally: Orchestration and Adaptive Thinking in MACA | Girija Swain</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Solving a Complex Multi-File Build 100% Locally: Orchestration and Adaptive Thinking in MACA" />
+<meta name="author" content="Girija Swain" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="How MACA’s orchestrator coordinated specialized planning, coding, verification, QA, and review roles with adaptive per-call thinking levels to solve a COMPLEX multi-file Python build entirely on a local 12B Gemma 4 model — 22/22 tests passing, zero cloud calls." />
+<meta name="twitter:description" property="og:description" content="How MACA’s orchestrator coordinated specialized planning, coding, verification, QA, and review roles with adaptive per-call thinking levels to solve a COMPLEX multi-file Python build entirely on a local 12B Gemma 4 model — 22/22 tests passing, zero cloud calls." />
+<link rel="canonical" href="https://gsswain.com/2026/12/06/maca-capabilities-local-first-multi-agent-coding.html" />
+<meta property="og:url" content="https://gsswain.com/2026/12/06/maca-capabilities-local-first-multi-agent-coding.html" />
+<meta property="og:site_name" content="Girija Swain" />
+<meta property="og:image" content="https://gsswain.com/assets/images/posts/maca-local-orchestration-social.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-06T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-06T00:00:00+00:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://gsswain.com/assets/images/posts/maca-local-orchestration-social.png" />
+<meta name="twitter:title" content="Solving a Complex Multi-File Build 100% Locally: Orchestration and Adaptive Thinking in MACA" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Girija Swain"},"dateModified":"2026-12-06T00:00:00+00:00","datePublished":"2026-12-06T00:00:00+00:00","description":"How MACA’s orchestrator coordinated specialized planning, coding, verification, QA, and review roles with adaptive per-call thinking levels to solve a COMPLEX multi-file Python build entirely on a local 12B Gemma 4 model — 22/22 tests passing, zero cloud calls.","headline":"Solving a Complex Multi-File Build 100% Locally: Orchestration and Adaptive Thinking in MACA","image":"https://gsswain.com/assets/images/posts/maca-local-orchestration-social.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://gsswain.com/2026/12/06/maca-capabilities-local-first-multi-agent-coding.html"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gsswain.com/assets/images/avatar.jpeg"},"name":"Girija Swain"},"url":"https://gsswain.com/2026/12/06/maca-capabilities-local-first-multi-agent-coding.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="canonical" href="https://gsswain.com/2026/12/06/maca-capabilities-local-first-multi-agent-coding.html">
+  <link rel="alternate" type="application/rss+xml" title="Girija Swain" href="/feed.xml">
+  
+  <!-- Google Analytics -->
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NK9JKFXRK7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-NK9JKFXRK7');
+  </script>
+  
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <header class="site-header">
+    <div class="container">
+      <nav class="site-nav" aria-label="Primary">
+        <div class="nav-brand">
+          <a class="site-title" href="/">
+            Girija Swain
+          </a>
+          <!-- <p class="site-tagline">Principal / Lead Engineer</p> -->
+        </div>
+        
+        <div class="nav-menu" id="primary-nav-menu">
+          <ul class="nav-links">
+            
+            <li class="nav-item">
+              <a href="/" 
+                 class="nav-link">
+                Home
+              </a>
+            </li>
+            
+            <li class="nav-item">
+              <a href="/about/" 
+                 class="nav-link">
+                About
+              </a>
+            </li>
+            
+            <li class="nav-item">
+              <a href="/case-studies/" 
+                 class="nav-link">
+                Case Studies
+              </a>
+            </li>
+            
+            <li class="nav-item">
+              <a href="/blog/" 
+                 class="nav-link">
+                Blog
+              </a>
+            </li>
+            
+            <li class="nav-item">
+              <a href="/contact/" 
+                 class="nav-link">
+                Contact
+              </a>
+            </li>
+            
+          </ul>
+          
+          <div class="nav-social">
+            <a href="https://linkedin.com/in/gsswain" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+              <i class="fab fa-linkedin" aria-hidden="true"></i>
+            </a>
+            <a href="https://github.com/gsswain" target="_blank" rel="noopener" aria-label="GitHub profile">
+              <i class="fab fa-github" aria-hidden="true"></i>
+            </a>
+            <a href="https://stackoverflow.com/users/4601120/gsswain" target="_blank" rel="noopener" aria-label="Stack Overflow profile">
+              <i class="fab fa-stack-overflow" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+        
+        <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav-menu">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-content" tabindex="-1">
+    <div class="container">
+  <article class="post">
+    <header class="post-header">
+      <h1 class="post-title">Solving a Complex Multi-File Build 100% Locally: Orchestration and Adaptive Thinking in MACA</h1>
+      <div class="post-meta">
+        <time datetime="2026-12-06T00:00:00+00:00">
+          December 06, 2026
+        </time>
+        
+        <span class="post-author">by Girija Swain</span>
+        
+        
+        <div class="post-tags">
+          
+          <span class="tag">ai</span>
+          
+          <span class="tag">local-models</span>
+          
+          <span class="tag">coding-assistant</span>
+          
+          <span class="tag">multi-agent</span>
+          
+          <span class="tag">context-engineering</span>
+          
+          <span class="tag">llm</span>
+          
+        </div>
+        
+      </div>
+    </header>
+
+    <div class="post-content">
+      <p>In my <a href="/2026/11/22/maca-hybrid-ai-coding.html">previous post on MACA</a>, I introduced a hybrid routing model: keep simple coding tasks on a local Ollama model for free, and escalate harder work to cloud models like Gemini and Claude.</p>
+
+<p>That split works well day to day, but it raised a bigger question: <strong>what happens when you take a genuinely <code class="language-plaintext highlighter-rouge">COMPLEX</code> multi-file engineering problem and force the entire thing to run 100% locally?</strong></p>
+
+<p>To find out, I ran MACA on an 18 GB MacBook with <strong><code class="language-plaintext highlighter-rouge">--model gemma</code></strong> — overriding hybrid escalation so every single stage ran locally on <strong><code class="language-plaintext highlighter-rouge">gemma4:12b-it-q4_K_M</code></strong> (<code class="language-plaintext highlighter-rouge">32K</code> context, zero cloud calls):</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>uv run maca <span class="nt">--repo</span> ./job_queue <span class="nt">--model</span> gemma <span class="se">\</span>
+  <span class="s2">"Build a small Python job queue library that persists jobs in SQLite and enforces a token-bucket rate limit before processing jobs, with retry tracking when jobs fail and automated tests covering everything."</span>
+</code></pre></div></div>
+
+<p>MACA classified the request as <strong><code class="language-plaintext highlighter-rouge">COMPLEX</code></strong> (and kept three core implementation sub-tasks at <strong><code class="language-plaintext highlighter-rouge">MEDIUM</code></strong>). Yet the local 12B model solved the entire problem end-to-end: 6 production Python modules, 4 test suites, packaging files, <strong>22/22 automated tests passing</strong>, and a full audit trail — committed unmodified in a single commit at <strong><a href="https://github.com/GSSwain/maca-generated-job-queue-example">GSSwain/maca-generated-job-queue-example</a></strong>.</p>
+
+<p>The takeaway isn’t that a 12B model suddenly became a frontier cloud model. <strong>It’s that the orchestrator around the model did the heavy lifting.</strong></p>
+
+<hr />
+
+<h2 id="the-big-picture-one-orchestrator-in-charge-distinct-agent-roles">The big picture: one orchestrator in charge, distinct agent roles</h2>
+
+<p>When a local model tries to build a multi-file system in one shot, it fails in predictable ways: it loses track of cross-file interfaces, stalls for minutes overthinking simple scaffolding, or produces clean-looking code that crashes the moment you run a test.</p>
+
+<p>MACA avoids that by putting a single deterministic <strong>Orchestrator</strong> in charge of the entire run while splitting the work across clearly separated roles — <strong>Classifier &amp; Clarifier</strong> (intake), <strong>Planner &amp; SpecWriter</strong> (architecture and interface contracts), <strong>Researcher</strong> (live official docs), <strong>SpecCoder</strong> (DAG implementation), <strong>CodeCompletionVerifier</strong> (manifest and AST completeness), <strong>QAEngineer</strong> (test authoring, sandbox execution, failure diagnosis, and repair), and <strong>Reviewer</strong> (final source + test audit):</p>
+
+<ul>
+  <li><strong>The Orchestrator owns state, routing, staging, checkpoints, and quality gates.</strong> Coding and verification agents never call each other directly (enforced by AST tests). They only hand structured artifacts back to the Orchestrator — <code class="language-plaintext highlighter-rouge">plan.md</code>, <code class="language-plaintext highlighter-rouge">spec.md</code>, staged code, test reports, and review verdicts. The sole exception is the <code class="language-plaintext highlighter-rouge">Researcher</code>, which any stage can consult point-to-point for live official docs.</li>
+  <li><strong>Work is sliced into small, interface-backed tasks.</strong> Before any code is written, the Orchestrator gets a locked interface specification (<code class="language-plaintext highlighter-rouge">## Public Interfaces &amp; Integration Contracts</code>), a dependency DAG of single-file sub-tasks, and an <code class="language-plaintext highlighter-rouge">## Automated Testing Specification</code>, then pauses for human approval.</li>
+  <li><strong>Thinking depth is tuned per call, not globally.</strong> The Orchestrator dials Ollama’s <code class="language-plaintext highlighter-rouge">think</code> parameter up (<code class="language-plaintext highlighter-rouge">medium</code> or <code class="language-plaintext highlighter-rouge">high</code>) for architecture, root-cause failure diagnosis, and review, and turns it <code class="language-plaintext highlighter-rouge">off</code> for fast classification, single-file module generation, and verification.</li>
+  <li><strong>Compile, test, and review happen in staging before anything touches your repo.</strong> Automated tests before review are a baseline requirement, so MACA verifies staged code in an isolated temp sandbox and promotes changes atomically only after tests and review pass.</li>
+</ul>
+
+<h3 id="the-entire-25-call-run-at-a-glance">The entire 25-call run at a glance</h3>
+
+<p>Here is the exact agent interaction flow from this 100% local <code class="language-plaintext highlighter-rouge">gemma4:12b-it-q4_K_M</code> run, reconstructed directly from <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/.maca/build-a-small-python-jo-6c6059/task.json"><code class="language-plaintext highlighter-rouge">.maca/.../task.json</code></a> and <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/.maca/traces.db"><code class="language-plaintext highlighter-rouge">.maca/traces.db</code></a>:</p>
+
+<pre><code class="language-mermaid">sequenceDiagram
+    autonumber
+    actor User
+    participant Orch as Orchestrator
+    participant PlanSpec as Planner + Spec
+    participant Researcher
+    participant Coder as SpecCoder (DAG)
+    participant Verifier
+    participant QA as QAEngineer + Sandbox
+    participant Reviewer
+
+    User-&gt;&gt;Orch: Prompt (--model gemma -&gt; gemma4:12b-it-q4_K_M, 32K ctx)
+    Orch-&gt;&gt;Orch: Classify (COMPLEX) + Clarify (2x think=off, 3.1s)
+
+    Orch-&gt;&gt;PlanSpec: Plan architecture (medium, 88.9s)
+    PlanSpec-&gt;&gt;Researcher: Check Python / SQLite docs (think=off, 27.8s)
+    Researcher--&gt;&gt;PlanSpec: Version notes
+    PlanSpec--&gt;&gt;Orch: plan.md + spec.md with T1-T7 DAG (medium, 111.0s)
+
+    Orch-&gt;&gt;QA: Prepare Automated Testing Spec (think=off, 52.9s)
+    QA-&gt;&gt;Researcher: Check unittest conventions (think=off, 27.6s)
+    QA--&gt;&gt;Orch: Spec updated with test plan
+    Orch--&gt;&gt;User: Pause for spec.md approval
+    User--&gt;&gt;Orch: Approved
+
+    Orch-&gt;&gt;Coder: Execute T1-T7 in DAG order (7x think=off, 413.5s)
+    Coder-&gt;&gt;Researcher: Cutoff doc check (think=off, 32.4s)
+    Coder--&gt;&gt;Orch: 10 staged source &amp; packaging files
+
+    Orch-&gt;&gt;Verifier: Check manifest + AST summaries (think=off, 25.1s)
+    Verifier--&gt;&gt;Orch: Attempt 1 PASS
+
+    Orch-&gt;&gt;QA: Author 4 test modules (4x think=off, 253.3s)
+    QA-&gt;&gt;Researcher: Test pattern check (think=off, 22.9s)
+    QA-&gt;&gt;QA: Sandbox #1 -&gt; py_compile + unittest (21/22 pass, 1.2s)
+    Orch-&gt;&gt;QA: Diagnose failure (high, 149.8s) -&gt; target=QA
+    Orch-&gt;&gt;QA: Fix tests in-place, source untouched (med-&gt;off, 459.3s)
+    QA--&gt;&gt;Orch: Sandbox #2 -&gt; 22/22 PASS (1.2s)
+
+    Orch-&gt;&gt;Reviewer: Audit all 14 source + test files (med-&gt;off, 545.8s)
+    Reviewer-&gt;&gt;Researcher: Review doc check (think=off, 23.4s)
+    Reviewer--&gt;&gt;Orch: APPROVED
+    Orch--&gt;&gt;User: Atomic promote 14 files from staging
+</code></pre>
+
+<p>Every single arrow above ran locally on the same 12B model. What changed from step to step was the <strong>agent’s scope, context, and thinking budget</strong> — all controlled by the Orchestrator.</p>
+
+<hr />
+
+<h2 id="how-the-agents-worked-together-across-thinking-levels">How the agents worked together across thinking levels</h2>
+
+<h3 id="stage-01-fast-intake-thinkoff-deliberate-design-thinkmedium">Stage 0–1: Fast intake (<code class="language-plaintext highlighter-rouge">think=off</code>), deliberate design (<code class="language-plaintext highlighter-rouge">think=medium</code>)</h3>
+
+<p>The Orchestrator opened with two ultra-fast calls at <strong><code class="language-plaintext highlighter-rouge">think=off</code></strong>: <code class="language-plaintext highlighter-rouge">ComplexityEvaluator</code> classified the task as <code class="language-plaintext highlighter-rouge">COMPLEX</code> in <code class="language-plaintext highlighter-rouge">0.9s</code>, and <code class="language-plaintext highlighter-rouge">Clarifier</code> resolved greenfield Python defaults in <code class="language-plaintext highlighter-rouge">2.2s</code>. Spending reasoning tokens on routing would have been pure waste.</p>
+
+<p>Once the problem needed architecture, the Orchestrator stepped thinking up to <strong><code class="language-plaintext highlighter-rouge">medium</code></strong>:</p>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">Planner</code></strong> (<code class="language-plaintext highlighter-rouge">88.9s</code>, <code class="language-plaintext highlighter-rouge">think=medium</code>) produced <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/.maca/build-a-small-python-jo-6c6059/plan.md"><code class="language-plaintext highlighter-rouge">.maca/.../plan.md</code></a>.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">SpecWriter</code></strong> (<code class="language-plaintext highlighter-rouge">111.0s</code>, <code class="language-plaintext highlighter-rouge">think=medium</code>, consulting <code class="language-plaintext highlighter-rouge">Researcher</code> at <code class="language-plaintext highlighter-rouge">think=off</code> in <code class="language-plaintext highlighter-rouge">27.8s</code>) wrote <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/.maca/build-a-small-python-jo-6c6059/spec.md"><code class="language-plaintext highlighter-rouge">.maca/.../spec.md</code></a>, locking down public class signatures under <code class="language-plaintext highlighter-rouge">## Public Interfaces &amp; Integration Contracts</code> and slicing the build into seven single-file sub-tasks:</li>
+</ul>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">-</span> <span class="gs">**T1**</span>: Project Scaffolding [COMPLEXITY: SIMPLE] [DEPENDS: none] [FILES: .python-version, .gitignore, pyproject.toml, README.md]
+<span class="p">-</span> <span class="gs">**T2**</span>: Exception and Model Definitions [COMPLEXITY: SIMPLE] [DEPENDS: T1] [FILES: src/job_queue/exceptions.py, src/job_queue/models.py]
+<span class="p">-</span> <span class="gs">**T3**</span>: Token Bucket Limiter [COMPLEXITY: SIMPLE] [DEPENDS: T2] [FILES: src/job_queue/limiter.py]
+<span class="p">-</span> <span class="gs">**T4**</span>: Database Persistence Layer [COMPLEXITY: MEDIUM] [DEPENDS: T2] [FILES: src/job_queue/manager.py]
+<span class="p">-</span> <span class="gs">**T5**</span>: Job Manager Core Logic [COMPLEXITY: MEDIUM] [DEPENDS: T3, T4] [FILES: src/job_queue/manager.py]
+<span class="p">-</span> <span class="gs">**T6**</span>: Worker Engine [COMPLEXITY: MEDIUM] [DEPENDS: T5] [FILES: src/job_queue/worker.py]
+<span class="p">-</span> <span class="gs">**T7**</span>: Package Initialization [COMPLEXITY: SIMPLE] [DEPENDS: T1] [FILES: src/job_queue/__init__.py]
+</code></pre></div></div>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">QAEngineer</code></strong> (<code class="language-plaintext highlighter-rouge">52.9s</code>, <code class="language-plaintext highlighter-rouge">think=off</code>) then appended an <code class="language-plaintext highlighter-rouge">## Automated Testing Specification</code> before the Orchestrator paused for human approval.</li>
+</ul>
+
+<h3 id="stage-2a2b-crisp-local-execution-thinkoff-and-ast-verification">Stage 2a–2b: Crisp local execution (<code class="language-plaintext highlighter-rouge">think=off</code>) and AST verification</h3>
+
+<p>With clear interfaces and small single-file targets in <code class="language-plaintext highlighter-rouge">spec.md</code>, the Orchestrator turned thinking back <strong><code class="language-plaintext highlighter-rouge">off</code></strong> and walked <code class="language-plaintext highlighter-rouge">TaskDAG</code> in topological order (<code class="language-plaintext highlighter-rouge">T1</code> → <code class="language-plaintext highlighter-rouge">T7</code>), feeding completed upstream files into downstream prompts.</p>
+
+<p>All seven sub-tasks — including the three <code class="language-plaintext highlighter-rouge">MEDIUM</code> modules (<code class="language-plaintext highlighter-rouge">T4</code>–<code class="language-plaintext highlighter-rouge">T6</code>) — ran locally on <code class="language-plaintext highlighter-rouge">gemma4:12b-it-q4_K_M</code> in <strong>6m 54s total</strong> (<code class="language-plaintext highlighter-rouge">34.8s</code> to <code class="language-plaintext highlighter-rouge">90.8s</code> each). Here is an unmodified excerpt from <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/src/job_queue/limiter.py"><code class="language-plaintext highlighter-rouge">src/job_queue/limiter.py</code></a>, with an injectable <code class="language-plaintext highlighter-rouge">clock</code> for deterministic tests and a lock around token refill and consumption:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">TokenBucket</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">capacity</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">refill_rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">clock</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Callable</span><span class="p">[[],</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="bp">None</span><span class="p">):</span>
+        <span class="bp">self</span><span class="p">.</span><span class="n">capacity</span> <span class="o">=</span> <span class="n">capacity</span>
+        <span class="bp">self</span><span class="p">.</span><span class="n">refill_rate</span> <span class="o">=</span> <span class="n">refill_rate</span>
+        <span class="bp">self</span><span class="p">.</span><span class="n">tokens</span> <span class="o">=</span> <span class="n">capacity</span>
+        <span class="bp">self</span><span class="p">.</span><span class="n">_clock</span> <span class="o">=</span> <span class="n">clock</span> <span class="k">if</span> <span class="n">clock</span> <span class="k">else</span> <span class="n">time</span><span class="p">.</span><span class="n">time</span>
+        <span class="bp">self</span><span class="p">.</span><span class="n">last_refill_time</span> <span class="o">=</span> <span class="bp">self</span><span class="p">.</span><span class="n">_clock</span><span class="p">()</span>
+        <span class="bp">self</span><span class="p">.</span><span class="n">_lock</span> <span class="o">=</span> <span class="n">threading</span><span class="p">.</span><span class="n">Lock</span><span class="p">()</span>
+
+    <span class="k">def</span> <span class="nf">consume</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="p">.</span><span class="n">_lock</span><span class="p">:</span>
+            <span class="bp">self</span><span class="p">.</span><span class="n">_refill</span><span class="p">()</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="p">.</span><span class="n">tokens</span> <span class="o">&gt;=</span> <span class="n">amount</span><span class="p">:</span>
+                <span class="bp">self</span><span class="p">.</span><span class="n">tokens</span> <span class="o">-=</span> <span class="n">amount</span>
+                <span class="k">return</span> <span class="bp">True</span>
+            <span class="k">return</span> <span class="bp">False</span>
+</code></pre></div></div>
+
+<p>Next, the Orchestrator handed the 10 staged files to <strong><code class="language-plaintext highlighter-rouge">CodeCompletionVerifier</code></strong> (<code class="language-plaintext highlighter-rouge">25.1s</code>, <code class="language-plaintext highlighter-rouge">think=off</code>). Rather than dumping raw files until a local window overflows, the verifier inspects a full file manifest paired with compact AST summaries — and passed Attempt 1 cleanly.</p>
+
+<h3 id="stage-2c-verification-and-failure-diagnosis--off-to-write-high-to-diagnose-medium--off-to-repair">Stage 2c: Verification and failure diagnosis — <code class="language-plaintext highlighter-rouge">off</code> to write, <code class="language-plaintext highlighter-rouge">high</code> to diagnose, <code class="language-plaintext highlighter-rouge">medium → off</code> to repair</h3>
+
+<p>Compiling and running automated tests before code review is a basic requirement, and MACA now handles it automatically inside a temporary sandbox before engaging <code class="language-plaintext highlighter-rouge">Reviewer</code>. What is interesting here is how the Orchestrator modulated thinking depth across the loop:</p>
+
+<ul>
+  <li><strong>Per-module test authoring (<code class="language-plaintext highlighter-rouge">4x think=off</code>, <code class="language-plaintext highlighter-rouge">253.3s</code> total):</strong> Rather than asking a 12B model to emit an entire multi-file suite in one prompt, the Orchestrator ran <code class="language-plaintext highlighter-rouge">QAEngineer</code> one module at a time (<a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/tests/test_models.py"><code class="language-plaintext highlighter-rouge">test_models.py</code></a>, <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/tests/test_limiter.py"><code class="language-plaintext highlighter-rouge">test_limiter.py</code></a>, <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/tests/test_manager.py"><code class="language-plaintext highlighter-rouge">test_manager.py</code></a>, <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/tests/test_worker.py"><code class="language-plaintext highlighter-rouge">test_worker.py</code></a>). The first sandbox run compiled cleanly and passed <strong>21 of 22 tests</strong> (<code class="language-plaintext highlighter-rouge">1.18s</code>).</li>
+  <li><strong>Root-cause diagnosis (<code class="language-plaintext highlighter-rouge">think=high</code>, <code class="language-plaintext highlighter-rouge">149.8s</code>):</strong> For the one failing test (<code class="language-plaintext highlighter-rouge">test_handle_failure_with_backoff</code> in <code class="language-plaintext highlighter-rouge">test_manager.py</code>), the Orchestrator stepped thinking up to <strong><code class="language-plaintext highlighter-rouge">high</code></strong>. <code class="language-plaintext highlighter-rouge">QAEngineer</code> traced the failure to <strong><code class="language-plaintext highlighter-rouge">target: QA</code></strong> — the production backoff logic was right, and the test was calling <code class="language-plaintext highlighter-rouge">dequeue()</code> on a job whose <code class="language-plaintext highlighter-rouge">next_run_at</code> had intentionally moved into the future.</li>
+  <li><strong>Scoped repair (<code class="language-plaintext highlighter-rouge">medium → off</code>, <code class="language-plaintext highlighter-rouge">459.3s</code>):</strong> Because diagnosis pointed to <code class="language-plaintext highlighter-rouge">QA</code>, the Orchestrator kept every passing production file untouched, fixed the test in-place, and re-ran the sandbox (<code class="language-plaintext highlighter-rouge">22/22</code> passed in <code class="language-plaintext highlighter-rouge">1.17s</code>, logged in <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/.maca/build-a-small-python-jo-6c6059/test_report.md"><code class="language-plaintext highlighter-rouge">.maca/.../test_report.md</code></a>). (When diagnosis points to <code class="language-plaintext highlighter-rouge">CODER</code> instead, test files are write-protected and regressions roll back to the best snapshot.)</li>
+</ul>
+
+<h3 id="stage-3-final-review-medium--off-and-atomic-promotion">Stage 3: Final review (<code class="language-plaintext highlighter-rouge">medium → off</code>) and atomic promotion</h3>
+
+<p>With all 22 tests green, the Orchestrator handed all 14 source and test files to <strong><code class="language-plaintext highlighter-rouge">Reviewer</code></strong> (<code class="language-plaintext highlighter-rouge">medium → off</code>, <code class="language-plaintext highlighter-rouge">545.8s</code>, plus <code class="language-plaintext highlighter-rouge">Researcher</code> at <code class="language-plaintext highlighter-rouge">23.4s</code>), received <code class="language-plaintext highlighter-rouge">APPROVED</code>, and promoted the staged files atomically into the workspace.</p>
+
+<hr />
+
+<h2 id="under-the-hood-the-guardrails-that-make-local-orchestration-reliable">Under the hood: the guardrails that make local orchestration reliable</h2>
+
+<h3 id="1-adaptive-per-call-thinking-per-level-timeouts-and-updown-retry-exploration">1. Adaptive per-call thinking, per-level timeouts, and up/down retry exploration</h3>
+
+<p>Probing Gemma 4 directly against Ollama’s <code class="language-plaintext highlighter-rouge">/api/chat</code> endpoint showed that <code class="language-plaintext highlighter-rouge">think: false</code> drops routine calls to ~1 second with zero reasoning overhead, whereas leaving thinking on indiscriminately turns boilerplate into multi-minute stalls. MACA now routes thinking per <code class="language-plaintext highlighter-rouge">(agent, phase, task_complexity)</code> with matching HTTP timeouts:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Role / Phase</th>
+      <th style="text-align: center">Default Thinking</th>
+      <th style="text-align: center">Timeout</th>
+      <th style="text-align: left">Why</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">ComplexityEvaluator</code>, <code class="language-plaintext highlighter-rouge">Clarifier</code>, <code class="language-plaintext highlighter-rouge">Researcher</code>, <code class="language-plaintext highlighter-rouge">CodeCompletionVerifier</code></td>
+      <td style="text-align: center"><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td style="text-align: center"><code class="language-plaintext highlighter-rouge">180s</code> (3m)</td>
+      <td style="text-align: left">Fast routing, manifest checks, and structured summaries don’t need long reasoning chains.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">SpecCoder</code> (<code class="language-plaintext highlighter-rouge">SIMPLE</code> / <code class="language-plaintext highlighter-rouge">MEDIUM</code>), <code class="language-plaintext highlighter-rouge">QAEngineer</code> (<code class="language-plaintext highlighter-rouge">qa_test_plan</code>, initial <code class="language-plaintext highlighter-rouge">qa_test_gen</code>)</td>
+      <td style="text-align: center"><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td style="text-align: center"><code class="language-plaintext highlighter-rouge">180s</code> (3m)</td>
+      <td style="text-align: left">Small, single-file modules with explicit spec interfaces stay fast and accurate without extended thinking.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">Planner</code>, <code class="language-plaintext highlighter-rouge">SpecWriter</code>, <code class="language-plaintext highlighter-rouge">QAEngineer</code> (<code class="language-plaintext highlighter-rouge">qa_test_fix</code>), <code class="language-plaintext highlighter-rouge">Coder</code> (<code class="language-plaintext highlighter-rouge">qa_fix</code>), <code class="language-plaintext highlighter-rouge">Reviewer</code></td>
+      <td style="text-align: center"><code class="language-plaintext highlighter-rouge">medium</code></td>
+      <td style="text-align: center"><code class="language-plaintext highlighter-rouge">600s</code> (10m)</td>
+      <td style="text-align: left">Architecture, contract design, test/code repair, and holistic review benefit from deeper reasoning.</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">SpecCoder</code> (<code class="language-plaintext highlighter-rouge">COMPLEX</code> / <code class="language-plaintext highlighter-rouge">VERY_COMPLEX</code>), <code class="language-plaintext highlighter-rouge">QAEngineer</code> (<code class="language-plaintext highlighter-rouge">qa_diagnose</code>)</td>
+      <td style="text-align: center"><code class="language-plaintext highlighter-rouge">high</code></td>
+      <td style="text-align: center"><code class="language-plaintext highlighter-rouge">1200s</code> (20m)</td>
+      <td style="text-align: left">Root-cause triage and complex multi-concern logic get the widest reasoning budget.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>(Timeouts are configurable via <code class="language-plaintext highlighter-rouge">OLLAMA_TIMEOUT_NO_THINK</code>, <code class="language-plaintext highlighter-rouge">OLLAMA_TIMEOUT_THINK_LOW</code>, <code class="language-plaintext highlighter-rouge">OLLAMA_TIMEOUT_THINK_MEDIUM</code>, and <code class="language-plaintext highlighter-rouge">OLLAMA_TIMEOUT_THINK_HIGH</code>.)</em></p>
+
+<p>When a loop retries, the Orchestrator doesn’t blindly repeat the same setting — it explores <strong>up one level and down one level</strong> around the baseline (<code class="language-plaintext highlighter-rouge">base → +1 → -1 → +2 → -2</code>), because sometimes a failure needs deeper reasoning and sometimes a smaller local model gets stuck overthinking and succeeds cleanly one level lower. And if a thinking call hits its HTTP timeout, MACA retries once with <code class="language-plaintext highlighter-rouge">think: false</code> over direct HTTP instead of aborting or falling back to the 4K-context CLI wrapper — which is exactly how <code class="language-plaintext highlighter-rouge">qa_test_fix</code> and <code class="language-plaintext highlighter-rouge">Reviewer</code> recovered cleanly during this run.</p>
+
+<h3 id="2-hybrid-dag-routing-vs---model-override--explicit-gemma-4-q4_k_m-ram-tiers">2. Hybrid DAG routing vs. <code class="language-plaintext highlighter-rouge">--model</code> override &amp; explicit Gemma 4 <code class="language-plaintext highlighter-rouge">Q4_K_M</code> RAM tiers</h3>
+
+<p>In normal day-to-day use (<code class="language-plaintext highlighter-rouge">--model auto</code>), MACA routes each sub-task independently by complexity — keeping <code class="language-plaintext highlighter-rouge">SIMPLE</code> modules local on Gemma 4 and escalating only <code class="language-plaintext highlighter-rouge">MEDIUM</code>/<code class="language-plaintext highlighter-rouge">COMPLEX</code> slices to Gemini or Claude:</p>
+
+<p>
+  <img src="/assets/images/posts/maca-subtask-dag-routing.svg" alt="Per-subtask local-first DAG routing diagram" class="img-fluid" />
+</p>
+
+<p>Passing <strong><code class="language-plaintext highlighter-rouge">--model gemma</code></strong> (or <code class="language-plaintext highlighter-rouge">gemini</code> / <code class="language-plaintext highlighter-rouge">claude</code>) overrides that router across every stage — useful for offline work, strict data privacy, $0 spend, or benchmarking how far a local model can go on its own.</p>
+
+<p>To avoid manual GGUF guesswork or memory swapping, MACA maps host RAM directly to verified Gemma 4 <code class="language-plaintext highlighter-rouge">Q4_K_M</code> tags and scales <code class="language-plaintext highlighter-rouge">OLLAMA_NUM_CTX</code> (with <code class="language-plaintext highlighter-rouge">OLLAMA_FLASH_ATTENTION=1</code>, <code class="language-plaintext highlighter-rouge">OLLAMA_KV_CACHE_TYPE=q8_0</code>, and loopback-safe HTTP that skips corporate proxies for <code class="language-plaintext highlighter-rouge">localhost</code>/<code class="language-plaintext highlighter-rouge">127.0.0.1</code>/<code class="language-plaintext highlighter-rouge">::1</code>):</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">System RAM</th>
+      <th style="text-align: left">Selected Model Tag</th>
+      <th style="text-align: center">Context (<code class="language-plaintext highlighter-rouge">OLLAMA_NUM_CTX</code>)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">&lt; 6 GB</code></td>
+      <td style="text-align: left">Refused locally (recommends <code class="language-plaintext highlighter-rouge">&gt;= 8 GB</code> RAM)</td>
+      <td style="text-align: center">—</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">6 – 8 GB</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">gemma4:e2b-it-q4_K_M</code></td>
+      <td style="text-align: center"><code class="language-plaintext highlighter-rouge">16384</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">8 – 10 GB</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">gemma4:e4b-it-q4_K_M</code></td>
+      <td style="text-align: center"><code class="language-plaintext highlighter-rouge">16384</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">&gt; 10 – 24 GB</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">gemma4:12b-it-q4_K_M</code></td>
+      <td style="text-align: center"><code class="language-plaintext highlighter-rouge">32768</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">&gt; 24 – 36 GB</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">gemma4:26b-a4b-it-q4_K_M</code></td>
+      <td style="text-align: center"><code class="language-plaintext highlighter-rouge">65536</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">&gt; 36 GB</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">gemma4:31b-it-q4_K_M</code></td>
+      <td style="text-align: center"><code class="language-plaintext highlighter-rouge">131072</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Around those tiers, two other pieces of plumbing make multi-turn local runs hold up across real developer machines:</p>
+
+<h3 id="3-context-and-token-compaction-for-finite-local-windows">3. Context and token compaction for finite local windows</h3>
+
+<p>A <code class="language-plaintext highlighter-rouge">16K</code> or <code class="language-plaintext highlighter-rouge">32K</code> local context window fills up fast once a run hits 15–25 calls across multiple modules. Rather than letting Ollama silently drop earlier instructions, MACA budgets and compacts context deliberately at every handoff:</p>
+
+<ul>
+  <li><strong>AST symbol summaries:</strong> Planning and completion verification read compact symbol maps and file manifests instead of dumping raw source files until the prompt overflows.</li>
+  <li><strong>Delta-only fix nudges:</strong> When verification, test repair, or review requests changes, the Orchestrator passes targeted diffs and failing context rather than re-sending entire unchanged files on every turn.</li>
+  <li><strong>Rolling conversation compaction &amp; compact todos:</strong> Recent turns stay verbatim while older dialogue is compacted, and completed <code class="language-plaintext highlighter-rouge">- [x]</code> items in <code class="language-plaintext highlighter-rouge">.maca/&lt;task&gt;/*.todo</code> collapse into a one-line progress header in prompts while full checklists remain intact on disk.</li>
+  <li><strong>Deduplicated stage payloads &amp; pre-flight token budgeting:</strong> Avoids repeating large <code class="language-plaintext highlighter-rouge">plan.md</code>/<code class="language-plaintext highlighter-rouge">spec.md</code> bodies across handoffs and queries Ollama’s <code class="language-plaintext highlighter-rouge">/api/show</code> for the model’s real window (capped by <code class="language-plaintext highlighter-rouge">OLLAMA_NUM_CTX</code>), applying explicit head+tail truncation with clear markers before inference.</li>
+  <li><strong>Brownfield fidelity &amp; cutoff-aware docs:</strong> <code class="language-plaintext highlighter-rouge">.maca/repo-tech.md</code> locks in detected repo versions and test commands so agents don’t silently upgrade dependencies, while <code class="language-plaintext highlighter-rouge">Researcher</code> fetches concise official examples whenever a package post-dates the local model’s training cutoff.</li>
+</ul>
+
+<h3 id="4-multi-os-support-and-live-ollama-ci-macos-linux-windows">4. Multi-OS support and live Ollama CI (macOS, Linux, Windows)</h3>
+
+<p>Everything in MACA is built to behave identically across macOS, Linux, and Windows without OS-specific hacks:</p>
+
+<ul>
+  <li><strong>Unified <code class="language-plaintext highlighter-rouge">uv</code> + <code class="language-plaintext highlighter-rouge">poethepoet</code> workflow:</strong> Dependency locking (<code class="language-plaintext highlighter-rouge">uv.lock</code>), local checks (<code class="language-plaintext highlighter-rouge">uv run poe check</code>), live E2E (<code class="language-plaintext highlighter-rouge">uv run poe e2e</code>), and full builds (<code class="language-plaintext highlighter-rouge">uv run poe build</code>) use the exact same commands across all three platforms, paired with native installers (<code class="language-plaintext highlighter-rouge">install.sh</code> / <code class="language-plaintext highlighter-rouge">setup_gemma.sh</code> on macOS/Linux and <code class="language-plaintext highlighter-rouge">install.ps1</code> / <code class="language-plaintext highlighter-rouge">setup_gemma.ps1</code> on Windows).</li>
+  <li><strong>Cross-OS isolated execution:</strong> Subprocess builds and tests run in OS-native process groups (<code class="language-plaintext highlighter-rouge">start_new_session</code> / <code class="language-plaintext highlighter-rouge">killpg</code> on POSIX, <code class="language-plaintext highlighter-rouge">CREATE_NEW_PROCESS_GROUP</code> on Windows) with strict timeouts so hung tests are cleaned up cleanly with no orphan processes, and UTF-8 / path handling is normalized across platforms.</li>
+  <li><strong>Live local-model CI on every OS:</strong> GitHub Actions runs Ruff, Mypy, Bandit, unit tests, output quality evals, and a <strong>real non-mock Ollama end-to-end build</strong> on <code class="language-plaintext highlighter-rouge">ubuntu-latest</code>, <code class="language-plaintext highlighter-rouge">macos-latest</code>, and <code class="language-plaintext highlighter-rouge">windows-latest</code> on every pull request.</li>
+</ul>
+
+<h3 id="5-full-traceability-in-taskjson-and-maca-artifacts">5. Full traceability in <code class="language-plaintext highlighter-rouge">task.json</code> and <code class="language-plaintext highlighter-rouge">.maca/</code> artifacts</h3>
+
+<p>Every model call in the run is logged automatically into <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/.maca/build-a-small-python-jo-6c6059/task.json"><code class="language-plaintext highlighter-rouge">.maca/.../task.json</code></a> (<code class="language-plaintext highlighter-rouge">model_calls</code> + <code class="language-plaintext highlighter-rouge">execution_stats</code>), alongside OpenTelemetry spans in <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/.maca/traces.db"><code class="language-plaintext highlighter-rouge">.maca/traces.db</code></a> and resumable workflow checkpoints in <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/.maca/adk_sessions.db"><code class="language-plaintext highlighter-rouge">.maca/adk_sessions.db</code></a>:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"total_model_calls"</span><span class="p">:</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"total_model_duration_seconds"</span><span class="p">:</span><span class="w"> </span><span class="mf">2236.832</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"models_used"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"gemma4:12b-it-q4_K_M"</span><span class="p">],</span><span class="w">
+  </span><span class="nl">"calls_by_agent"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"ComplexityEvaluator"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"Clarifier"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"Planner"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"Researcher"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"SpecWriter"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"QAEngineer"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"SpecCoder"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"CodeCompletionVerifier"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"Reviewer"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"calls_by_thinking"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"false"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"medium"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"high"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"attempts"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"verify_completion"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"qa_gate"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"review"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>You can see where every minute went: <strong>20 of the 25 calls ran with <code class="language-plaintext highlighter-rouge">think=false</code></strong> (~15 minutes combined, ~45s average), while the <strong>5 thinking-enabled calls</strong> took ~22 minutes combined for planning, spec design, root-cause diagnosis, test repair, and final review.</p>
+
+<p>Browse the entire verbatim output in <strong><a href="https://github.com/GSSwain/maca-generated-job-queue-example">GSSwain/maca-generated-job-queue-example</a></strong>:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Category</th>
+      <th style="text-align: left">Files</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Production code</strong></td>
+      <td style="text-align: left"><a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/src/job_queue/__init__.py"><code class="language-plaintext highlighter-rouge">__init__.py</code></a>, <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/src/job_queue/exceptions.py"><code class="language-plaintext highlighter-rouge">exceptions.py</code></a>, <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/src/job_queue/models.py"><code class="language-plaintext highlighter-rouge">models.py</code></a>, <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/src/job_queue/limiter.py"><code class="language-plaintext highlighter-rouge">limiter.py</code></a>, <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/src/job_queue/manager.py"><code class="language-plaintext highlighter-rouge">manager.py</code></a>, <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/src/job_queue/worker.py"><code class="language-plaintext highlighter-rouge">worker.py</code></a></td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Automated tests (22/22 passing)</strong></td>
+      <td style="text-align: left"><a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/tests/test_models.py"><code class="language-plaintext highlighter-rouge">test_models.py</code></a>, <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/tests/test_limiter.py"><code class="language-plaintext highlighter-rouge">test_limiter.py</code></a>, <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/tests/test_manager.py"><code class="language-plaintext highlighter-rouge">test_manager.py</code></a>, <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/tests/test_worker.py"><code class="language-plaintext highlighter-rouge">test_worker.py</code></a></td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Packaging &amp; docs</strong></td>
+      <td style="text-align: left"><a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/pyproject.toml"><code class="language-plaintext highlighter-rouge">pyproject.toml</code></a>, <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/README.md"><code class="language-plaintext highlighter-rouge">README.md</code></a></td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Stage plans &amp; reports</strong></td>
+      <td style="text-align: left"><a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/.maca/build-a-small-python-jo-6c6059/plan.md"><code class="language-plaintext highlighter-rouge">plan.md</code></a>, <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/.maca/build-a-small-python-jo-6c6059/spec.md"><code class="language-plaintext highlighter-rouge">spec.md</code></a>, <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/.maca/build-a-small-python-jo-6c6059/test_report.md"><code class="language-plaintext highlighter-rouge">test_report.md</code></a>, <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/.maca/build-a-small-python-jo-6c6059/progress.md"><code class="language-plaintext highlighter-rouge">progress.md</code></a>, <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/.maca/build-a-small-python-jo-6c6059/qa.todo"><code class="language-plaintext highlighter-rouge">qa.todo</code></a>, <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/.maca/build-a-small-python-jo-6c6059/reviewer.todo"><code class="language-plaintext highlighter-rouge">reviewer.todo</code></a></td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Traceability &amp; checkpoints</strong></td>
+      <td style="text-align: left"><a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/.maca/build-a-small-python-jo-6c6059/task.json"><code class="language-plaintext highlighter-rouge">task.json</code></a>, <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/.maca/tasks.json"><code class="language-plaintext highlighter-rouge">tasks.json</code></a>, <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/.maca/build-a-small-python-jo-6c6059/research_trace.json"><code class="language-plaintext highlighter-rouge">research_trace.json</code></a>, <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/.maca/traces.db"><code class="language-plaintext highlighter-rouge">traces.db</code></a> (32 OTel spans), <a href="https://github.com/GSSwain/maca-generated-job-queue-example/blob/main/.maca/adk_sessions.db"><code class="language-plaintext highlighter-rouge">adk_sessions.db</code></a> (39 session events)</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="honest-trade-offs-and-what-comes-next">Honest trade-offs and what comes next</h2>
+
+<p>Solving a <code class="language-plaintext highlighter-rouge">COMPLEX</code> 14-file build entirely on a laptop GPU for $0 works well now, with a few clear areas still to tighten:</p>
+
+<ul>
+  <li><strong>Thinking-call latency on 12B weights:</strong> <code class="language-plaintext highlighter-rouge">think=high</code> was worth every second on <code class="language-plaintext highlighter-rouge">qa_diagnose</code> (<code class="language-plaintext highlighter-rouge">149.8s</code> to isolate the exact test bug), while large diff/review prompts at <code class="language-plaintext highlighter-rouge">medium</code> can still spend several minutes reasoning before falling back. Tighter prompt compaction for <code class="language-plaintext highlighter-rouge">Reviewer</code> and <code class="language-plaintext highlighter-rouge">qa_test_fix</code> is an easy speed win.</li>
+  <li><strong>Structured control outputs (<a href="https://github.com/GSSwain/multi-agent-coding-assistant/issues/76">Issue #76</a>):</strong> Triage and control agents still return markdown prose that the Orchestrator parses. Switching those handoffs to strict JSON/JSONL schemas is next on the roadmap.</li>
+  <li><strong>Warning hygiene in generated tests:</strong> All 22 tests pass cleanly, though <code class="language-plaintext highlighter-rouge">unittest</code> prints minor <code class="language-plaintext highlighter-rouge">ResourceWarning: unclosed database</code> notices on temp SQLite connections in <code class="language-plaintext highlighter-rouge">test_manager.py</code> and a harmless mock <code class="language-plaintext highlighter-rouge">StopIteration</code> on background thread shutdown in <code class="language-plaintext highlighter-rouge">test_worker.py</code> — a good candidate for stricter warning gates in the QA runner.</li>
+</ul>
+
+<p>If you want to run MACA locally, everything works identically across macOS, Linux, and Windows via <code class="language-plaintext highlighter-rouge">uv</code> and <code class="language-plaintext highlighter-rouge">poethepoet</code>:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Install dependencies and auto-select Gemma 4 Q4_K_M for your RAM</span>
+./local/scripts/install.sh
+
+<span class="c"># Run with default hybrid routing, or pin a specific model end-to-end</span>
+uv run maca
+uv run maca <span class="s2">"add retry backoff to the HTTP client"</span>
+uv run maca <span class="nt">--model</span> gemma <span class="s2">"build a sqlite-backed job queue with tests"</span>
+uv run maca <span class="nt">--model</span> gemini <span class="s2">"refactor payment reconciliation"</span>
+
+<span class="c"># Run static checks, unit tests, evals, or live Ollama E2E</span>
+uv run poe check
+uv run poe e2e
+</code></pre></div></div>
+
+<p>Explore the source at <strong><a href="https://github.com/GSSwain/multi-agent-coding-assistant">GSSwain/multi-agent-coding-assistant</a></strong> or inspect the unmodified local build at <strong><a href="https://github.com/GSSwain/maca-generated-job-queue-example">GSSwain/maca-generated-job-queue-example</a></strong>. Issues, benchmarks across hardware tiers, and PRs are always welcome.</p>
+
+    </div>
+
+    <footer class="post-footer">
+      <div class="post-sharing">
+        <h4>Share this post</h4>
+        <div class="sharing-buttons">
+          <a href="https://x.com/intent/tweet?url=https%3A%2F%2Fgsswain.com%2F2026%2F12%2F06%2Fmaca-capabilities-local-first-multi-agent-coding.html&text=Solving+a+Complex+Multi-File+Build+100%25+Locally%3A+Orchestration+and+Adaptive+Thinking+in+MACA" 
+             target="_blank" rel="noopener" class="share-btn twitter" aria-label="Share this post on X">
+            <i class="fab fa-x-twitter" aria-hidden="true"></i> X
+          </a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgsswain.com%2F2026%2F12%2F06%2Fmaca-capabilities-local-first-multi-agent-coding.html" 
+             target="_blank" rel="noopener" class="share-btn linkedin" aria-label="Share this post on LinkedIn">
+            <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <div class="post-navigation">
+        
+        <div class="prev-post">
+          <span class="nav-label">Previous Post</span>
+          <a href="/2026/11/22/maca-hybrid-ai-coding.html">How I Solve AI Coding Costs with Local + Cloud LLMs: Introducing MACA</a>
+        </div>
+        
+        
+        
+      </div>
+
+      <div class="author-bio">
+        <div class="author-avatar">
+          <img src="/assets/images/avatar-220.jpeg" alt="Girija Swain" width="80" height="80" loading="lazy" />
+        </div>
+        <div class="author-info">
+          <h4>About the Author</h4>
+          <p>Girija Swain is a Principal / Lead Engineer with 16+ years of experience in enterprise software architecture, low-latency cloud-native systems, AI-assisted engineering, and technical leadership.</p>
+          <div class="author-links">
+            <a href="/about/">Learn More</a>
+            <a href="https://linkedin.com/in/gsswain" target="_blank" rel="noopener">Connect on LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </article>
+</div>
+
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'neutral',
+    securityLevel: 'loose',
+    sequence: {
+      diagramMarginX: 16,
+      diagramMarginY: 16,
+      actorMargin: 36,
+      messageMargin: 28,
+      useMaxWidth: true
+    }
+  });
+  document.querySelectorAll('div.language-mermaid, pre > code.language-mermaid').forEach((el) => {
+    const container = el.tagName === 'CODE' ? el.parentElement : el;
+    const codeEl = el.tagName === 'CODE' ? el : el.querySelector('code');
+    if (!codeEl || !container) return;
+    const wrapper = document.createElement('div');
+    wrapper.className = 'mermaid';
+    wrapper.textContent = codeEl.textContent.trim();
+    container.replaceWith(wrapper);
+  });
+  await mermaid.run({ querySelector: '.mermaid' });
+</script>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Girija Swain</h3>
+          <div class="footer-social">
+            <a href="https://linkedin.com/in/gsswain" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+              <i class="fab fa-linkedin" aria-hidden="true"></i>
+            </a>
+            <a href="https://github.com/gsswain" target="_blank" rel="noopener" aria-label="GitHub profile">
+              <i class="fab fa-github" aria-hidden="true"></i>
+            </a>
+            <a href="https://stackoverflow.com/users/4601120/gsswain" target="_blank" rel="noopener" aria-label="Stack Overflow profile">
+              <i class="fab fa-stack-overflow" aria-hidden="true"></i>
+            </a>
+            <a href="mailto:contact@gsswain.com" aria-label="Email Girija Swain">
+              <i class="fas fa-envelope" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul role="list">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/case-studies/">Case Studies</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Expertise</h4>
+          <ul role="list">
+            <li>Digital Transformation</li>
+            <li>Cloud &amp; Data Architecture</li>
+            <li>Low-Latency Systems &amp; APIs</li>
+            <li>AI-Assisted Engineering</li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Recognition</h4>
+          <ul role="list">
+            <li>16+ Years Experience</li>
+            <li>Top 7% Stack Overflow</li>
+            <li>GCP Cloud Architect &amp; Data Engineer</li>
+            <li>GCP Generative AI Leader</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Girija Swain. All rights reserved.</p>
+        <p>Built with Jekyll • Hosted on GitHub Pages</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>
