@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500" role="img" aria-label="Per-subtask complexity DAG local-first routing diagram">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0.5 L7.5 4 L0 7.5 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0.5 L7.5 4 L0 7.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0.5 L7.5 4 L0 7.5 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1080" height="500" fill="#0b1220"/>
+
+  <!-- Header -->
+  <text x="540" y="42" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#e5eefb">Per-Subtask Local-First DAG Routing</text>
+  <text x="540" y="67" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="13.5" fill="#94a3b8">Inside a MEDIUM / COMPLEX spec, only genuinely hard sub-tasks escalate to cloud models</text>
+
+  <!-- Left Panel: Human-Approved spec.md (x: 32..314, w: 282, y: 98..460) -->
+  <rect x="32" y="98" width="282" height="362" rx="16" fill="#111827" stroke="#fbbf24" stroke-width="2"/>
+  <text x="173" y="130" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700" fill="#fde68a">Human-Approved spec.md</text>
+  <text x="173" y="151" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#94a3b8">(editable before execution starts)</text>
+
+  <rect x="48" y="172" width="250" height="56" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="62" y="195" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#d1fae5">T1: Models &amp; DTOs</text>
+  <text x="62" y="215" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#86efac">[SIMPLE] [DEPENDS: none]</text>
+
+  <rect x="48" y="242" width="250" height="56" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="62" y="265" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#e0f2fe">T2: Core Retry Engine</text>
+  <text x="62" y="285" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#7dd3fc">[COMPLEX] [DEPENDS: T1]</text>
+
+  <rect x="48" y="312" width="250" height="56" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="62" y="335" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#d1fae5">T3: Unit Tests &amp; Fixtures</text>
+  <text x="62" y="355" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#86efac">[SIMPLE] [DEPENDS: T2]</text>
+
+  <rect x="48" y="382" width="250" height="56" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="62" y="405" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#d1fae5">T4: CLI Wiring &amp; Config</text>
+  <text x="62" y="425" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#86efac">[SIMPLE] [DEPENDS: T1, T2]</text>
+
+  <!-- Middle Panel: TaskDAG Scheduler (x: 386..614, w: 228, y: 150..408) -->
+  <rect x="386" y="150" width="228" height="258" rx="16" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="500" y="186" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700" fill="#ddd6fe">TaskDAG Scheduler</text>
+  <text x="500" y="216" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#cbd5e1">1. Kahn's topological sort</text>
+  <text x="500" y="240" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#cbd5e1">2. Routes each sub-task</text>
+  <text x="500" y="264" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#cbd5e1">3. Passes upstream files</text>
+  <text x="500" y="286" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#cbd5e1">into downstream context</text>
+  <rect x="406" y="316" width="188" height="68" rx="10" fill="#0f172a" stroke="#64748b" stroke-width="1.2"/>
+  <text x="500" y="344" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600" fill="#e2e8f0">T1 → T2 → T3 → T4</text>
+  <text x="500" y="368" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="11" fill="#94a3b8">Incremental staging + todo log</text>
+
+  <!-- Right Column (x: 702..998, w: 296) -->
+  <!-- Local Box (y: 98..216, h: 118) -->
+  <rect x="702" y="98" width="296" height="118" rx="16" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="850" y="128" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700" fill="#d1fae5">Local Gemma 4 (Ollama)</text>
+  <text x="850" y="152" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#a7f3d0">Runs T1, T3, T4 via SpecCoder</text>
+  <text x="850" y="175" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#94a3b8">75% of the feature stays on-device</text>
+  <text x="850" y="197" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" font-weight="600" fill="#34d399">$0 API cost · fast local iteration</text>
+
+  <!-- Cloud Box (y: 244..346, h: 102) -->
+  <rect x="702" y="244" width="296" height="102" rx="16" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="850" y="274" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700" fill="#e0f2fe">Cloud LLM (Gemini 4 / Claude)</text>
+  <text x="850" y="298" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" fill="#bae6fd">Runs T2 only via SpecCoder</text>
+  <text x="850" y="322" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="12" fill="#94a3b8">Focused spend strictly on core complexity</text>
+
+  <!-- Staging Footer Box (y: 400..460, h: 60) — 54px vertical channel below Cloud Box -->
+  <rect x="702" y="400" width="296" height="60" rx="12" fill="#0f172a" stroke="#22d3ee" stroke-width="1.8"/>
+  <text x="850" y="425" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#cffafe">Staged into .maca/&lt;task&gt;/staging/</text>
+  <text x="850" y="445" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="11.5" fill="#94a3b8">Verified + reviewed before touching repo</text>
+
+  <!-- Arrows with generous breathing room -->
+  <!-- Left -> Middle (72px channel: 314..386) -->
+  <line x1="322" y1="279" x2="378" y2="279" stroke="#94a3b8" stroke-width="2.4" marker-end="url(#arrow)"/>
+
+  <!-- Middle -> Local & Cloud (88px channel: 614..702) -->
+  <path d="M 622 234 L 656 234 L 656 157 L 694 157" fill="none" stroke="#34d399" stroke-width="2.4" marker-end="url(#arrow-green)"/>
+  <text x="658" y="145" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#86efac">SIMPLE</text>
+
+  <line x1="622" y1="295" x2="694" y2="295" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+  <text x="658" y="284" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#7dd3fc">HARDER</text>
+
+  <!-- Cloud -> Staging (54px vertical channel: 346..400) -->
+  <line x1="850" y1="354" x2="850" y2="392" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Local -> Staging right rail (40px clear of box, 42px from canvas edge) -->
+  <path d="M 1006 157 L 1038 157 L 1038 430 L 1006 430" fill="none" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+</svg>
